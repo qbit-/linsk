@@ -60,7 +60,8 @@ func configureBaseVMCmd(logger *slog.Logger, cfg Config) (string, []qemucli.Arg,
 	baseCmd := "qemu-system"
 
 	args := []qemucli.Arg{
-		qemucli.MustNewStringArg("serial", "stdio"),
+	        qemucli.MustNewFlagArg("nographic"),
+                qemucli.MustNewStringArg("serial", "mon:stdio"),
 		qemucli.MustNewUintArg("m", cfg.MemoryAlloc),
 		qemucli.MustNewUintArg("smp", runtime.NumCPU()),
 	}

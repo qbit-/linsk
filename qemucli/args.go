@@ -34,19 +34,20 @@ const (
 )
 
 var safeArgs = map[string]ArgAcceptedValue{
-	"accel":   ArgAcceptedValueKeyValue,
-	"boot":    ArgAcceptedValueString,
-	"m":       ArgAcceptedValueUint,
-	"smp":     ArgAcceptedValueUint,
-	"device":  ArgAcceptedValueKeyValue,
-	"netdev":  ArgAcceptedValueKeyValue,
-	"serial":  ArgAcceptedValueString,
-	"cdrom":   ArgAcceptedValueString,
-	"machine": ArgAcceptedValueKeyValue,
-	"cpu":     ArgAcceptedValueString,
-	"display": ArgAcceptedValueString,
-	"drive":   ArgAcceptedValueKeyValue,
-	"bios":    ArgAcceptedValueString,
+	"accel":     ArgAcceptedValueKeyValue,
+	"boot":      ArgAcceptedValueString,
+	"m":         ArgAcceptedValueUint,
+	"smp":       ArgAcceptedValueUint,
+	"device":    ArgAcceptedValueKeyValue,
+	"netdev":    ArgAcceptedValueKeyValue,
+	"serial":    ArgAcceptedValueString,
+	"cdrom":     ArgAcceptedValueString,
+	"machine":   ArgAcceptedValueKeyValue,
+	"cpu":       ArgAcceptedValueString,
+	"display":   ArgAcceptedValueString,
+	"drive":     ArgAcceptedValueKeyValue,
+	"bios":      ArgAcceptedValueString,
+        "nographic": ArgAcceptedValueNone,
 }
 
 type Arg interface {
@@ -89,7 +90,7 @@ func EncodeArg(a Arg) (string, *string, error) {
 			return "", nil, fmt.Errorf("arg returned a value while declaring no value (type %v)", reflect.TypeOf(a))
 		}
 
-		return argKey, nil, nil
+		return "-" + argKey, nil, nil
 	}
 
 	argValueStr := a.StringValue()
